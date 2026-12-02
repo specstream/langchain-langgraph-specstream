@@ -35,7 +35,7 @@ from specstream_tools import TOOLS          # web_search, read_pages, research_r
 llm_with_tools = llm.bind_tools(TOOLS)
 ```
 
-* `web_search(query, num=10)`: the direct answer with its source page when the pages give one, then each result's title, URL, snippet and publish date. $0.001 a call.
+* `web_search(query, num=10)`: each result's title, URL and publish date, with a snippet of the page lines that best match the question. $0.001 a call.
 * `read_pages(urls)`: the main text of 1 to 20 pages, PDFs, Word or Excel files as Markdown. $0.0008 a page, and a page with no text is not charged.
 * `research_report(question, depth="quick")`: a written report with the page behind each cited sentence. $0.10 quick, $0.30 standard, $1.00 deep.
 

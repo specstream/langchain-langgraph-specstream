@@ -24,8 +24,8 @@ def _headers() -> dict:
 
 @tool
 def web_search(query: str, num: int = 10) -> str:
-    """Search the live web. Returns JSON: the direct answer with its source page when the pages give one, then up to
-    `num` results with title, url, snippet and the publish date when the page states it."""
+    """Search the live web. Returns JSON: up to `num` results, each with title, url, the publish date when the page
+    states it, and a snippet of the page lines that best match the question."""
     r = requests.get(
         API + "/v1/web-search",
         params={"q": query, "num": num, "speed": "fast", "compact": "true"},
@@ -38,7 +38,7 @@ def web_search(query: str, num: int = 10) -> str:
         {"title": s.get("title"), "url": s.get("url"), "snippet": s.get("snippet"), "published": s.get("published")}
         for s in data.get("sources", [])
     ]
-    return json.dumps({"answer": data.get("answer"), "sources": sources})
+    return json.dumps(sources)
 
 
 @tool

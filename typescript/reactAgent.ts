@@ -27,13 +27,13 @@ export const webSearch = tool(
     const params = new URLSearchParams({ q: query, num: "10", speed: "fast", compact: "true" });
     const response = await fetch(`${API}/v1/web-search?${params}`, { headers });
     if (!response.ok) throw new Error(`SpecStream search ${response.status}: ${await response.text()}`);
-    const { data } = (await response.json()) as { data: { answer?: unknown; sources?: Source[] } };
+    const { data } = (await response.json()) as { data: { sources?: Source[] } };
     const sources = (data.sources ?? []).map(({ title, url, snippet, published }) => ({ title, url, snippet, published }));
-    return JSON.stringify({ answer: data.answer ?? null, sources });
+    return JSON.stringify(sources);
   },
   {
     name: "web_search",
-    description: "Search the live web. Returns the direct answer with its source page when the pages give one, then up to 10 results.",
+    description: "Search the live web. Returns up to 10 results, each with title, url, publish date and a snippet of the page lines that best match the question.",
     schema: z.object({ query: z.string().describe("The question, in everyday words") }),
   },
 );
